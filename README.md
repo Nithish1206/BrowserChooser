@@ -85,7 +85,8 @@ Exit codes: `0` success, `1` cancelled, `2` not an http(s) link, `3` no browsers
    HKLM views), the same list Default apps uses, plus any `CustomBrowsers` from settings. It removes
    duplicates, excluded browsers and Browser Chooser itself.
 3. **Profiles**: Chromium browsers (Edge, Chrome, Brave, Vivaldi…) from `User Data\Local State`,
-   in the order of the browser's own profile menu; Firefox from `%APPDATA%\Mozilla\Firefox\profiles.ini`.
+   in the order of the browser's own profile menu; Firefox from `%APPDATA%\Mozilla\Firefox\profiles.ini`,
+   without the unused `default` profile it creates next to `default-release` for old versions.
    Rows use each profile's own icon (`Edge Profile.ico` and similar) when the browser keeps one.
 4. **Launch** starts the browser executable directly (`--profile-directory="Profile 1"` for Chromium,
    `-P <name>` for Firefox). It never hands the link back to the shell, which would only start Browser
@@ -171,8 +172,8 @@ The last-used choice is kept in `%LOCALAPPDATA%\BrowserChooser\preferences.json`
 
 - **The picker is Browser Chooser's own window, styled after the Windows one.** The system "Select an app"
   dialog can only list apps, not browser profiles.
-- **Firefox profiles were not tested on a real install.** Firefox wasn't installed on the development machine,
-  so that path is covered by unit tests only.
+- **Firefox's old `default` profile is hidden when Firefox opens another one by default.** If you use that
+  profile on purpose, rename it in `about:profiles` and it is listed again.
 - **Settings may open on the general page.** After registering, Settings is asked to open directly on
   Browser Chooser's Default apps page. Windows builds that don't support that open the general Default
   apps page instead; find Browser Chooser there.
